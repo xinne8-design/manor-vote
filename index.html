@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模拟案例：1300年·埃尔顿庄园 - 角色选择</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f5f0e1;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header-icon {
+            font-size: 32px;
+        }
+        .main-content {
+            padding: 20px;
+        }
+        .case-card {
+            background-color: #f8f2e4;
+            border: 2px solid #b8860b;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .case-header {
+            background-color: #b8860b;
+            color: white;
+            padding: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            margin: -20px -20px 20px -20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .case-text {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .roles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .role-card {
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+            color: #333;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .role-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .role-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .role-card p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .role-1 {
+            background-color: #f8d7da;
+            border: 2px solid #dc3545;
+        }
+        .role-2 {
+            background-color: #d4edda;
+            border: 2px solid #28a745;
+        }
+        .role-3 {
+            background-color: #d1ecf1;
+            border: 2px solid #17a2b8;
+        }
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="header-icon">🖼</span>
+            模拟案例：1300年·埃尔顿庄园
+        </div>
+        <div class="main-content">
+            <div class="case-card">
+                <div class="case-header">
+                    <span>🖼</span>
+                    模拟案例：1300年·埃尔顿庄园
+                </div>
+                <div class="case-text">
+                    领主管家命令农奴威廉等19人将牧草装上马车。<br>
+                    威廉拒绝：惯例只有垛草义务，没有装车义务。<br>
+                    双方争执，交由庄园法庭裁决。<br><br>
+                    你选择哪个角色？用AI查找史料，完成辩护！
+                </div>
+                <div class="roles">
+                    <!-- 点击角色卡片跳转到投票页面 -->
+                    <div class="role-card role-1" onclick="window.location.href='vote.html'">
+                        <div style="font-size: 40px; margin-bottom: 10px;">👑</div>
+                        <h3>领主管家</h3>
+                        <p>用AI查询封建义务史料<br>为领主辩护</p>
+                    </div>
+                    <div class="role-card role-2" onclick="window.location.href='vote.html'">
+                        <div style="font-size: 40px; margin-bottom: 10px;">🌾</div>
+                        <h3>农奴威廉</h3>
+                        <p>查询庄园惯例法<br>寻找农奴维权案例</p>
+                    </div>
+                    <div class="role-card role-3" onclick="window.location.href='vote.html'">
+                        <div style="font-size: 40px; margin-bottom: 10px;">⚖️</div>
+                        <h3>庄园法官</h3>
+                        <p>综合双方论据<br>依习惯法做出裁决</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>🤖</span>
+            DeepSeek / 文心一言 / 通义千问 → 查史料 · 生成论据
+        </div>
+    </div>
+</body>
+</html>

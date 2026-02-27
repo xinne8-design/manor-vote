@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模拟案例：1300年·埃尔顿庄园 - 核心投票</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f5f0e1;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header-icon {
+            font-size: 32px;
+        }
+        .main-content {
+            padding: 20px;
+        }
+        .vote-card {
+            background-color: #f8f2e4;
+            border: 2px solid #7f2121;
+            border-radius: 4px;
+            padding: 20px;
+        }
+        .vote-header {
+            background-color: #7f2121;
+            color: white;
+            padding: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            margin: -20px -20px 20px -20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .vote-question {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        .vote-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .vote-option {
+            padding: 12px;
+            border-radius: 4px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .vote-option.a {
+            background-color: #0d47a1;
+        }
+        .vote-option.b {
+            background-color: #8b0000;
+        }
+        .vote-option.c {
+            background-color: #2e7d32;
+        }
+        .vote-option:hover {
+            opacity: 0.8;
+        }
+        .vote-option.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .vote-option.disabled:hover {
+            opacity: 0.6;
+        }
+        .vote-tip {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #dc3545;
+            display: none;
+        }
+        /* 投票结果样式 */
+        .vote-result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff8e1;
+            border: 1px solid #ffc107;
+            border-radius: 4px;
+        }
+        .result-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ff8f00;
+        }
+        .result-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .result-label {
+            width: 80px;
+            font-size: 14px;
+        }
+        .result-bar {
+            flex: 1;
+            height: 20px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        .result-progress {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        .result-progress.a {
+            background-color: #0d47a1;
+        }
+        .result-progress.b {
+            background-color: #8b0000;
+        }
+        .result-progress.c {
+            background-color: #2e7d32;
+        }
+        .result-count {
+            width: 80px;
+            text-align: right;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .total-votes {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+            text-align: right;
+        }
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #2c3e50;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .back-btn:hover {
+            background-color: #1a252f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="header-icon">📊</span>
+            核心问题投票
+        </div>
+        <div class="main-content">
+            <div class="vote-card">
+                <div class="vote-header">
+                    <span>📊</span>
+                    问卷星·核心问题投票
+                </div>
+                <div class="vote-question">封建制度是……</div>
+                <div class="vote-options">
+                    <div class="vote-option a" data-value="a">A 必要的秩序规则</div>
+                    <div class="vote-option b" data-value="b">B 不公正的枷锁</div>
+                    <div class="vote-option c" data-value="c">C 二者皆有，需权衡</div>
+                </div>
+                <div class="vote-tip" id="voteTip">你已经投过票啦，不能重复投票哦！</div>
+                
+                <!-- 投票结果展示区域 -->
+                <div class="vote-result">
+                    <div class="result-title">📈 实时投票结果</div>
+                    <div class="result-item">
+                        <div class="result-label">选项A</div>
+                        <div class="result-bar">
+                            <div class="result-progress a" id="progressA" style="width: 0%"></div>
+                        </div>
+                        <div class="result-count" id="countA">0票</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label">选项B</div>
+                        <div class="result-bar">
+                            <div class="result-progress b" id="progressB" style="width: 0%"></div>
+                        </div>
+                        <div class="result-count" id="countB">0票</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label">选项C</div>
+                        <div class="result-bar">
+                            <div class="result-progress c" id="progressC" style="width: 0%"></div>
+                        </div>
+                        <div class="result-count" id="countC">0票</div>
+                    </div>
+                    <div class="total-votes" id="totalVotes">总投票数：0</div>
+                </div>
+            </div>
+            
+            <!-- 返回角色选择页的按钮 -->
+            <a href="index.html" class="back-btn">← 返回角色选择</a>
+        </div>
+        <div class="footer">
+            <span>🤖</span>
+            DeepSeek / 文心一言 / 通义千问 → 查史料 · 生成论据
+        </div>
+    </div>
+
+    <!-- 投票统计核心逻辑 -->
+    <script>
+        // 初始化投票数据
+        let voteData = {
+            a: 0,
+            b: 0,
+            c: 0,
+            total: 0,
+            hasVoted: false // 标记是否已投票
+        };
+
+        // 获取DOM元素
+        const voteOptions = document.querySelectorAll('.vote-option');
+        const voteTip = document.getElementById('voteTip');
+        const progressA = document.getElementById('progressA');
+        const progressB = document.getElementById('progressB');
+        const progressC = document.getElementById('progressC');
+        const countA = document.getElementById('countA');
+        const countB = document.getElementById('countB');
+        const countC = document.getElementById('countC');
+        const totalVotes = document.getElementById('totalVotes');
+
+        // 绑定投票点击事件
+        voteOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                // 如果已投票，显示提示并返回
+                if (voteData.hasVoted) {
+                    voteTip.style.display = 'block';
+                    return;
+                }
+
+                // 获取选中的选项
+                const value = this.getAttribute('data-value');
+                
+                // 更新投票数据
+                voteData[value]++;
+                voteData.total++;
+                voteData.hasVoted = true;
+
+                // 禁用所有投票选项
+                voteOptions.forEach(opt => opt.classList.add('disabled'));
+
+                // 更新投票结果展示
+                updateVoteResult();
+            });
+        });
+
+        // 更新投票结果的函数
+        function updateVoteResult() {
+            // 计算各选项占比
+            const ratioA = voteData.total > 0 ? (voteData.a / voteData.total) * 100 : 0;
+            const ratioB = voteData.total > 0 ? (voteData.b / voteData.total) * 100 : 0;
+            const ratioC = voteData.total > 0 ? (voteData.c / voteData.total) * 100 : 0;
+
+            // 更新进度条和票数
+            progressA.style.width = `${ratioA}%`;
+            progressB.style.width = `${ratioB}%`;
+            progressC.style.width = `${ratioC}%`;
+
+            countA.textContent = `${voteData.a}票 (${ratioA.toFixed(1)}%)`;
+            countB.textContent = `${voteData.b}票 (${ratioB.toFixed(1)}%)`;
+            countC.textContent = `${voteData.c}票 (${ratioC.toFixed(1)}%)`;
+
+            // 更新总票数
+            totalVotes.textContent = `总投票数：${voteData.total}`;
+        }
+    </script>
+</body>
+</html>
