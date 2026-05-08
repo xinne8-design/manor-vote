@@ -1,157 +1,588 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>模拟案例：1300年·埃尔顿庄园 - 角色选择</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: "Microsoft YaHei", sans-serif;
-        }
-        body {
-            background-color: #f5f0e1;
-            padding: 20px;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background-color: #fff;
-            border: 1px solid #333;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .header {
-            background-color: #2c3e50;
-            color: white;
-            padding: 15px;
-            font-size: 28px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .header-icon {
-            font-size: 32px;
-        }
-        .main-content {
-            padding: 20px;
-        }
-        .case-card {
-            background-color: #f8f2e4;
-            border: 2px solid #b8860b;
-            border-radius: 4px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-        .case-header {
-            background-color: #b8860b;
-            color: white;
-            padding: 10px;
-            font-size: 20px;
-            font-weight: bold;
-            margin: -20px -20px 20px -20px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .case-text {
-            font-size: 18px;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-        .roles {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-        }
-        .role-card {
-            padding: 20px;
-            border-radius: 6px;
-            text-align: center;
-            color: #333;
-            cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .role-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        .role-card h3 {
-            font-size: 20px;
-            margin-bottom: 15px;
-        }
-        .role-card p {
-            font-size: 14px;
-            line-height: 1.6;
-        }
-        .role-1 {
-            background-color: #f8d7da;
-            border: 2px solid #dc3545;
-        }
-        .role-2 {
-            background-color: #d4edda;
-            border: 2px solid #28a745;
-        }
-        .role-3 {
-            background-color: #d1ecf1;
-            border: 2px solid #17a2b8;
-        }
-        .footer {
-            background-color: #2c3e50;
-            color: white;
-            padding: 15px;
-            font-size: 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="有些灵魂，穿过时间，认出了你。发现你与历史上哪位传奇女性的灵魂共振。">
+<meta property="og:title" content="历史灵魂测试">
+<meta property="og:description" content="通过10道意象化题目，测出与你灵魂共振的历史女性人物。">
+<meta property="og:type" content="website">
+<title>历史灵魂测试</title>
+<style>
+:root {
+  --bg: #0f0f14;
+  --card: #1a1a24;
+  --text: #e8d5b7;
+  --text-muted: #a09080;
+  --accent: #5c3d3d;
+  --border: #2a2a35;
+  --gold: #e8d5b7;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+#app {
+  width: 100%;
+  max-width: 640px;
+  min-height: 100vh;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.section { display: none; width: 100%; }
+.section.active { display: flex; flex-direction: column; align-items: center; }
+.cover-content { text-align: center; max-width: 480px; }
+.cover-star {
+  width: 80px; height: 80px; margin: 0 auto 40px;
+  border: 1px solid var(--border); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.cover-star::before {
+  content: '✦'; font-size: 28px; color: var(--gold);
+}
+.cover-star::after {
+  content: ''; position: absolute; width: 120px; height: 120px;
+  border: 1px solid rgba(232,213,183,0.08); border-radius: 50%;
+}
+.cover-title {
+  font-family: Georgia, serif; font-size: 28px;
+  color: var(--text); line-height: 1.6; margin-bottom: 12px;
+}
+.cover-subtitle {
+  font-size: 14px; color: var(--text-muted); margin-bottom: 48px;
+  line-height: 1.6;
+}
+.btn-start {
+  background: transparent; border: 1px solid var(--gold);
+  color: var(--gold); padding: 14px 48px; font-size: 15px;
+  cursor: pointer; transition: all 0.3s;
+  font-family: Georgia, serif; letter-spacing: 2px;
+}
+.btn-start:hover { background: rgba(232,213,183,0.08); }
+.quiz-content { width: 100%; max-width: 480px; }
+.progress-wrap { width: 100%; margin-bottom: 48px; }
+.progress-info {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 12px;
+}
+.progress-step {
+  font-size: 11px; color: var(--accent); letter-spacing: 4px;
+  text-transform: uppercase;
+}
+.progress-bar {
+  width: 100%; height: 2px; background: var(--border); border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: linear-gradient(to right, var(--accent), var(--gold));
+  border-radius: 2px; transition: width 0.5s ease;
+  width: 0%;
+}
+.question-title {
+  font-family: Georgia, serif; font-size: 13px; color: var(--accent);
+  letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px;
+}
+.question-text {
+  font-family: Georgia, serif; font-size: 22px; color: var(--text);
+  line-height: 1.6; margin-bottom: 40px; text-align: center;
+}
+.options { display: flex; flex-direction: column; gap: 12px; }
+.option {
+  padding: 16px 20px; border: 1px solid var(--border); border-radius: 8px;
+  color: var(--text-muted); font-size: 14px; cursor: pointer;
+  transition: all 0.3s; text-align: center; background: var(--card);
+  line-height: 1.5;
+}
+.option:hover { border-color: var(--gold); color: var(--text); }
+.option.selected { border-color: var(--gold); color: var(--text); box-shadow: 0 0 12px rgba(232,213,183,0.08); }
+.option.dimmed { opacity: 0.4; }
+.option-label { font-size: 11px; color: var(--accent); letter-spacing: 2px; margin-bottom: 6px; }
+.quiz-transition { opacity: 0; transform: translateY(10px); transition: all 0.4s ease; }
+.quiz-transition.show { opacity: 1; transform: translateY(0); }
+.result-content { width: 100%; max-width: 480px; text-align: center; }
+.result-reveal { margin-bottom: 32px; }
+.result-label {
+  font-size: 11px; color: var(--accent); letter-spacing: 4px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.result-name { font-family: Georgia, serif; font-size: 32px; color: var(--gold); margin-bottom: 4px; }
+.result-era { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
+.result-tagline { font-size: 14px; color: var(--text); font-style: italic; margin-bottom: 24px; }
+.radar-wrap { margin: 0 auto 32px; width: 240px; height: 240px; }
+.radar-wrap canvas { width: 100%; height: 100%; }
+.divider {
+  width: 100%; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 32px 0;
+  opacity: 0.3;
+}
+.result-story { text-align: left; line-height: 1.8; font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+.result-quote {
+  text-align: center; font-family: Georgia, serif; font-size: 18px;
+  color: var(--gold); font-style: italic; margin-bottom: 32px; line-height: 1.6;
+}
+.result-similarity { text-align: left; line-height: 1.8; font-size: 14px; color: var(--text-muted); margin-bottom: 32px; padding: 20px; background: var(--card); border-radius: 8px; border: 1px solid var(--border); }
+.result-similarity strong { color: var(--text); }
+.result-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-restart, .btn-share {
+  background: transparent; border: 1px solid var(--gold);
+  color: var(--gold); padding: 12px 32px; font-size: 14px;
+  cursor: pointer; transition: all 0.3s;
+  font-family: Georgia, serif; letter-spacing: 1px;
+}
+.btn-restart:hover, .btn-share:hover { background: rgba(232,213,183,0.08); }
+.btn-share { border-color: var(--accent); color: var(--accent); }
+.btn-share:hover { background: rgba(92,61,61,0.15); }
+.fade-in { animation: fadeIn 0.8s ease forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+body::before {
+  content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, rgba(232,213,183,0.3), transparent),
+    radial-gradient(1px 1px at 75% 35%, rgba(232,213,183,0.2), transparent),
+    radial-gradient(1px 1px at 30% 65%, rgba(232,213,183,0.25), transparent),
+    radial-gradient(1px 1px at 85% 75%, rgba(232,213,183,0.15), transparent),
+    radial-gradient(1px 1px at 50% 10%, rgba(232,213,183,0.2), transparent),
+    radial-gradient(1px 1px at 60% 90%, rgba(232,213,183,0.2), transparent);
+}
+#app { position: relative; z-index: 1; }
+
+@media (max-width: 480px) {
+  #app { padding: 32px 16px; }
+  .cover-title { font-size: 22px; }
+  .question-text { font-size: 18px; }
+  .result-name { font-size: 26px; }
+  .option { padding: 14px 16px; font-size: 13px; }
+}
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <span class="header-icon">🖼</span>
-            模拟案例：1300年·埃尔顿庄园
-        </div>
-        <div class="main-content">
-            <div class="case-card">
-                <div class="case-header">
-                    <span>🖼</span>
-                    模拟案例：1300年·埃尔顿庄园
-                </div>
-                <div class="case-text">
-                    领主管家命令农奴威廉等19人将牧草装上马车。<br>
-                    威廉拒绝：惯例只有垛草义务，没有装车义务。<br>
-                    双方争执，交由庄园法庭裁决。<br><br>
-                    你选择哪个角色？用AI查找史料，完成辩护！
-                </div>
-                <div class="roles">
-                    <!-- 点击角色卡片跳转到投票页面 -->
-                    <div class="role-card role-1" onclick="window.location.href='vote.html'">
-                        <div style="font-size: 40px; margin-bottom: 10px;">👑</div>
-                        <h3>领主管家</h3>
-                        <p>用AI查询封建义务史料<br>为领主辩护</p>
-                    </div>
-                    <div class="role-card role-2" onclick="window.location.href='vote.html'">
-                        <div style="font-size: 40px; margin-bottom: 10px;">🌾</div>
-                        <h3>农奴威廉</h3>
-                        <p>查询庄园惯例法<br>寻找农奴维权案例</p>
-                    </div>
-                    <div class="role-card role-3" onclick="window.location.href='vote.html'">
-                        <div style="font-size: 40px; margin-bottom: 10px;">⚖️</div>
-                        <h3>庄园法官</h3>
-                        <p>综合双方论据<br>依习惯法做出裁决</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="footer">
-            <span>🤖</span>
-            DeepSeek / 文心一言 / 通义千问 → 查史料 · 生成论据
-        </div>
+<div id="app">
+  <section id="cover" class="section active">
+  <div class="cover-content">
+    <div class="cover-star"></div>
+    <h1 class="cover-title">有些灵魂，穿过时间，<br>认出了你。</h1>
+    <p class="cover-subtitle">10道题，遇见你历史上的另一个自己。</p>
+    <button class="btn-start" onclick="startQuiz()">开始测试</button>
+  </div>
+</section>
+  <section id="quiz" class="section">
+  <div class="quiz-content">
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span class="progress-step" id="progressLabel">第 1 题 · 共 10 题</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
     </div>
+    <div id="questionWrap" class="quiz-transition show">
+      <div class="question-title" id="questionTitle"></div>
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsWrap"></div>
+    </div>
+  </div>
+</section>
+  <section id="result" class="section">
+  <div class="result-content fade-in">
+    <div class="result-reveal">
+      <div class="result-label">你的历史灵魂</div>
+      <div class="result-name" id="resultName"></div>
+      <div class="result-era" id="resultEra"></div>
+      <div class="result-tagline" id="resultTagline"></div>
+    </div>
+    <div class="radar-wrap"><canvas id="radarCanvas"></canvas></div>
+    <div class="divider"></div>
+    <div class="result-quote" id="resultQuote"></div>
+    <div class="result-story" id="resultStory"></div>
+    <div class="result-similarity" id="resultSimilarity"></div>
+    <div class="result-actions">
+      <button class="btn-restart" onclick="restartQuiz()">重新测试</button>
+      <button class="btn-share" onclick="shareResult()">复制链接</button>
+    </div>
+  </div>
+</section>
+</div>
+<script>
+const CHARACTERS = [
+  { id: 1,  name: 'Enheduanna', era: '公元前2285年·苏美尔', fire: 8, world: 7, gravity: 5, time: 9,
+    tagline: '人类历史上第一个署名的作者', fireLabel: '烈焰', worldLabel: '重塑者', gravityLabel: '两者之间', timeLabel: '永恒',
+    story: '她是乌尔城月神的大祭司，也是人类历史上第一个署下自己名字的作者。在权力斗争中被流放后，她没有沉默——而是把痛苦铸成了楔形文字里的圣歌。四千三百年后，她的诗还在。',
+    similarity: '你们都相信文字的力量可以超越时间和权力。Enheduanna在被流放时选择了写作而不是复仇，这种将痛苦转化为创造的本能，正是你体内火焰的温度——不是毁灭，是点燃。', quote: '我生而注定为月亮女神说话。' },
+  { id: 2,  name: 'Tomoe Gozen', era: '12世纪·日本', fire: 9, world: 3, gravity: 4, time: 6,
+    tagline: '源平合战中极少数被史书记载的女武者', fireLabel: '烈焰', worldLabel: '观照者', gravityLabel: '上升', timeLabel: '此刻',
+    story: '她骑术精湛、长刀凌厉，容貌秀丽却"面对千军如对一人"。源平合战结束后，她消失于历史的迷雾——没有墓，没有结局，像一道划破中世纪日本夜空的闪电。',
+    similarity: '你和Tomoe Gozen共享一种不被驯服的生命力——不是为了征服谁，而是因为停下来比冲出去更需要力气。你的火焰是行动者的火焰，它需要的只是一个方向。', quote: '面对千军，如对一人。' },
+  { id: 3,  name: 'Nzinga Mbande', era: '17世纪·安哥拉', fire: 9, world: 9, gravity: 8, time: 7,
+    tagline: '恩东戈王国女王，与葡萄牙殖民者周旋四十余年', fireLabel: '烈焰', worldLabel: '重塑者', gravityLabel: '扎根', timeLabel: '永恒',
+    story: '她走进谈判厅时，葡萄牙人只放了一把椅子——给她的。她让一名仆人跪地充当凳子，然后坐下，直视对方的眼睛。此后四十年，她打仗、谈判、改信宗教又放弃，用尽一切手段守护她的人民。她从不接受俯视。',
+    similarity: '你和Nzinga的共鸣在于：你们的尊严不是可以被赐予的东西。你和她一样，面对不公时会本能地挺直脊梁——不是为了对抗，而是因为你天然地知道，有些东西是不该弯腰的。', quote: '我不接受俯视。' },
+  { id: 4,  name: 'Nellie Bly', era: '19世纪末·美国', fire: 8, world: 8, gravity: 3, time: 4,
+    tagline: '装疯卧底疯人院，72天环游世界打破纪录', fireLabel: '烈焰', worldLabel: '重塑者', gravityLabel: '上升', timeLabel: '此刻',
+    story: '她装疯进入布莱克威尔岛疯人院做了10天卧底，写下震惊全国的调查报告。后来她只带一个手提包出发环游世界，用72天打破了凡尔纳小说里的80天纪录。她相信真相必须被亲眼看见——哪怕要付出疯掉的代价。',
+    similarity: '你和Nellie Bly一样有一种无法被熄灭的好奇心。你们不是为了破坏规则而破坏，而是规则挡在了真相面前。你的灵魂重力是"上升"的——因为你知道，世界很大，不该困在一个地方。', quote: '真相必须被亲眼看见。' },
+  { id: 5,  name: 'Mary Seacole', era: '19世纪·牙买加/英国', fire: 7, world: 6, gravity: 7, time: 5,
+    tagline: '混血草药医者，克里米亚战争中的"士兵之母"', fireLabel: '烈焰', worldLabel: '重塑者', gravityLabel: '扎根', timeLabel: '此刻',
+    story: '她申请加入南丁格尔的护士队被拒绝了——因为她的肤色。于是她自费前往克里米亚前线，在炮火中开了一家"英国旅馆"，用牙买加传统草药救治伤兵。士兵们叫她"母亲"。战争结束后她的名字被遗忘了一百多年。',
+    similarity: '你和Mary Seacole的共鸣点在于：当一扇门关上时，你不会花时间抱怨，而是自己开一扇窗。你们的力量不在聚光灯下，而在实际去做那些被忽略但至关重要的事。', quote: '炮火声中，我继续熬药。' },
+  { id: 6,  name: 'Sor Juana Inés de la Cruz', era: '17世纪·墨西哥', fire: 3, world: 4, gravity: 6, time: 8,
+    tagline: '修道院里的天才诗人，西班牙语世界最伟大的巴洛克诗人之一', fireLabel: '余烬', worldLabel: '观照者', gravityLabel: '扎根', timeLabel: '永恒',
+    story: '她三岁偷偷跟着姐姐去学校，后来成了新西班牙最博学的人。教会禁止女性从事学术时，她进了修道院——不是为了逃避世界，而是为了在围墙内继续读书、写诗、研究科学。当教会最终禁止她写作时，她在墙上继续写下："灵魂不要被困住。"',
+    similarity: '你和Sor Juana一样懂得：真正的自由不一定是在世界上横冲直撞，而是在被限制的空间里仍然保持灵魂的辽阔。你的火焰是余烬——不灼人，但永远不会熄灭。', quote: '灵魂不要被困住。' },
+  { id: 7,  name: 'Artemisia Gentileschi', era: '17世纪·意大利', fire: 4, world: 5, gravity: 8, time: 9,
+    tagline: '当时唯一以历史画谋生的女性画家', fireLabel: '余烬', worldLabel: '两者之间', gravityLabel: '扎根', timeLabel: '永恒',
+    story: '她在17岁的法庭上用酷刑自证清白——手指被绳子勒到变形，同时一遍遍重复："这是真的。"然后她把愤怒画进了《朱迪斯斩首霍洛芬尼斯》：两个女人把刀深深切进了男人的脖颈，鲜血溅上了床单。那幅画里的力量至今让人屏住呼吸。',
+    similarity: '你和Artemisia的相似之处在于：你们不追求表面的平静，而是敢于直视痛苦并把它变成力量。她的画布就是你的战场——你们都知道，最好的复仇是创作出不可忽视的作品。', quote: '这是真的。' },
+  { id: 8,  name: 'Isabella Bird', era: '19世纪·英国', fire: 3, world: 2, gravity: 2, time: 3,
+    tagline: '病弱淑女独自骑马穿越落基山脉和日本荒野', fireLabel: '余烬', worldLabel: '观照者', gravityLabel: '上升', timeLabel: '此刻',
+    story: '她从小体弱多病，医生建议她旅行。于是她独自骑马穿越落基山脉，在日本北陆的雪中跋涉，在波斯沙漠露营。她爱上了一个只有一只眼睛的亡命之徒，在给妹妹的信里写道："我从来没有比现在更不像一个淑女，也从来没有比现在更快乐。"',
+    similarity: '你和Isabella Bird共享一种轻盈——不是没有重量，而是不被重量拖住。你懂得自由不是抗争来的，而是当你停止符合别人的期待时自然发生的。', quote: '从没比现在更不像淑女，也从没比现在更快乐。' },
+  { id: 9,  name: 'Zitkala-Ša', era: '19-20世纪·美国', fire: 4, world: 7, gravity: 7, time: 8,
+    tagline: '拉科塔作家与活动家，在两个世界之间拒绝遗忘', fireLabel: '余烬', worldLabel: '重塑者', gravityLabel: '扎根', timeLabel: '永恒',
+    story: '她被强行送入白人寄宿学校"教化"——被剪掉长发，被禁止说母语。长大后她用英语写下了最美的拉科塔故事，同时用笔和演讲对抗美国政府的同化政策。她在两个世界之间走了一辈子，选择了既不完全融入、也不完全对立——而是把两个世界都变成了自己的声音。',
+    similarity: '你和Zitkala-Ša一样，有一种深沉的忠诚——对自己根源的记忆，对自己是谁的清晰认知。你不需要宣称身份，你活出它。', quote: '在两个世界之间，我拒绝遗忘。' },
+  { id: 10, name: 'Rachel Carson', era: '20世纪·美国', fire: 2, world: 6, gravity: 5, time: 9,
+    tagline: '海洋生物学家，《寂静的春天》改变了世界', fireLabel: '余烬', worldLabel: '重塑者', gravityLabel: '两者之间', timeLabel: '永恒',
+    story: '她是一名安静的海洋生物学家，直到她发现DDT正在杀死鸟类的歌声。整个化工行业攻击她，说她是"歇斯底里的老处女"。她那时正在接受癌症治疗。她没有愤怒地反击，只是继续研究、写作，用精确到无可辩驳的数据证明：春天确实比从前安静了。',
+    similarity: '你和Rachel Carson的共鸣在于一种不喧哗的力量。你们不需要大声才能被听见——数据和耐心本身就是武器。你的火焰是最安静的那种，但它改变了世界。', quote: '春天确实比从前安静了。' },
+  { id: 11, name: 'Hildegard of Bingen', era: '12世纪·德国', fire: 6, world: 8, gravity: 6, time: 8,
+    tagline: '修女、作曲家、草药学家、宇宙论学者、语言创造者', fireLabel: '两者之间', worldLabel: '重塑者', gravityLabel: '扎根', timeLabel: '永恒',
+    story: '她说自己看见了上帝的光芒。在那个女性几乎不可能拥有知识权威的时代，她用这种"神启"换取了写作的权利——医学、音乐、宇宙论、植物学，甚至发明了一套字母表。她到底是真的看见了神，还是聪明地利用了唯一的出路？不重要了。重要的是她留下的东西。',
+    similarity: '你和Hildegard一样有一种创造本能——不是做一件事，而是什么都想做。你收集知识、连接看似不相关的东西，在别人看到界限的地方看到可能性。', quote: '我看见光。' },
+  { id: 12, name: 'Aphra Behn', era: '17世纪·英国', fire: 7, world: 7, gravity: 3, time: 5,
+    tagline: '英国第一个以写作为生的女性，曾做过间谍', fireLabel: '烈焰', worldLabel: '重塑者', gravityLabel: '上升', timeLabel: '此刻',
+    story: '她做过间谍、进过债务监狱，然后开始写剧本和小说——成了英国文学史上第一个以写作为生的女人。在那个女人写作被视为丑闻的年代，她证明了才情并不分性别。她的墓志铭上写着："这里躺着一位证明，才情并不分性别的女子。"',
+    similarity: '你和Aphra Behn一样有一种灵活的生命力——不把自己固定在一条轨道上。你们都证明了一个道理：生存和创作不是对立的，有时候生存的智慧本身就是最好的创作素材。', quote: '才情并不分性别。' },
+  { id: 13, name: 'Ada Lovelace', era: '19世纪·英国', fire: 3, world: 8, gravity: 2, time: 9,
+    tagline: '拜伦的女儿，但她选择走向数学', fireLabel: '余烬', worldLabel: '重塑者', gravityLabel: '上升', timeLabel: '永恒',
+    story: '她是诗人拜伦的女儿，但她的母亲刻意培养她走向数学——因为她不想女儿像父亲那样"疯狂"。她在笔记中看到了一个连计算机发明者巴贝奇都没看到的未来：机器不只是算数字，还能作曲、画图、写诗——如果赋予它们符号的话。她在维多利亚时代写出了人类历史上第一个算法。',
+    similarity: '你和Ada的共鸣在于：你们能看到别人看不到的可能性。在别人还在讨论"这是什么"的时候，你们已经在想"它可能变成什么"。这种预见力是孤独的——但也是改变未来的能力。', quote: '机器不仅能算数，还能作曲。' },
+  { id: 14, name: '秋瑾', era: '19-20世纪·中国', fire: 9, world: 9, gravity: 3, time: 8,
+    tagline: '缠足又放足，佩刀吟诗，32岁就义的革命者', fireLabel: '烈焰', worldLabel: '重塑者', gravityLabel: '上升', timeLabel: '永恒',
+    story: '她缠过足又放足，留学日本，佩刀吟诗，秘密策划武装起义。被捕时她的同志劝她逃走，她拒绝了。在审讯中她只说了八个字："秋风秋雨愁煞人。"就义时32岁。她的一生很短，但每一秒都在燃烧。',
+    similarity: '你和秋瑾的共鸣在于一种急迫的生命感——你们知道自己要什么，也知道留给自己的时间不多。不拖延、不妥协——不是因为害怕，而是因为火焰就是这样燃烧的。', quote: '秋风秋雨愁煞人。' },
+  { id: 15, name: "Lili'uokalani", era: '19-20世纪·夏威夷', fire: 4, world: 3, gravity: 6, time: 7,
+    tagline: '夏威夷王国最后一位女王，被软禁中写下永别之歌', fireLabel: '余烬', worldLabel: '观照者', gravityLabel: '扎根', timeLabel: '永恒',
+    story: '她是夏威夷最后一位君主。美国人推翻她的王国时，她没有选择流血——她在被软禁的宫殿里写出了全世界最著名的告别歌《Aloha \'Oe》。终其一生试图和平恢复王国，她说："我不希望我的子民为我流血。"',
+    similarity: '你和Lili\'uokalani共享一种优雅的坚韧。你们知道不是所有战斗都要用拳头——有时一首歌的重量胜过一支军队。你们的扎根感让周围的人在风暴中感到安全。', quote: '我不希望我的子民为我流血。' },
+  { id: 16, name: 'Mary Anning', era: '19世纪·英国', fire: 3, world: 2, gravity: 7, time: 9,
+    tagline: '12岁发现鱼龙化石，改变了人类对地球年龄的认知', fireLabel: '余烬', worldLabel: '观照者', gravityLabel: '扎根', timeLabel: '永恒',
+    story: '她12岁发现了第一具完整的鱼龙化石。一生在英格兰南岸的悬崖上挖掘远古的骨头，用锤子和凿子从岩石中释放出两亿年前的生命。地质学会不接纳女性，她一生贫穷。但她发现的化石改变了人类对地球年龄的认知。她死后，达尔文还在酝酿他的理论。',
+    similarity: '你和Mary Anning一样有一种沉静的专注——在别人看来枯燥的坚持中，你们看到了巨大的意义。你们不需要被看见才觉得存在，因为你们知道自己在触碰比生命更久远的东西。', quote: '石头里有时间。' },
+  { id: 17, name: 'Paula Modersohn-Becker', era: '19-20世纪·德国', fire: 5, world: 4, gravity: 4, time: 8,
+    tagline: '第一个在博物馆展出裸体自画像的女性画家', fireLabel: '两者之间', worldLabel: '观照者', gravityLabel: '上升', timeLabel: '永恒',
+    story: '她是第一个在博物馆展出裸体自画像的女性画家。她只活了31岁——产后栓塞，死前最后一句话是"多么遗憾"。但她留下的画开启了一个时代的女性艺术。她没有活到看到这一切，但她画的时候就知道自己在做什么。',
+    similarity: '你和Paula的共鸣在于：你们有一种不顾时间的创作冲动——不是为了完成什么，而是因为你必须表达。你和她一样，在短暂中看到了无限，然后用尽全力把它留下来。', quote: '多么遗憾。' },
+  { id: 18, name: 'Anna Akhmatova', era: '20世纪·俄国', fire: 5, world: 5, gravity: 8, time: 9,
+    tagline: '在斯大林的恐怖下继续写诗，诗被禁止却被千万人背诵', fireLabel: '两者之间', worldLabel: '两者之间', gravityLabel: '扎根', timeLabel: '永恒',
+    story: '她的丈夫被枪决，儿子被关进劳改营，她的诗被禁止发表。但她继续写。人们在苏联各地暗中背诵她的诗句——她站在列宁格勒的监狱外排队时，一个女人认出了她，问："你能描写这个吗？"她回答："能。"于是她写了《安魂曲》。',
+    similarity: '你和Akhmatova一样有一种见证者的力量。你们不需要站在舞台中央，但你们选择站在那里，看着，记下。历史需要行动者，但更需要那些在黑暗中记住真相的人。', quote: '能。' }
+];
+
+const QUESTIONS = [
+  { id: 1, title: '火', text: '你点燃一团火。它如何燃烧？', options: [
+    { text: '燎原之势——从不回头，一路烧向地平线', fire: 3, world: 0, gravity: 0, time: 0 },
+    { text: '炉中之焰——温热恒久，暖着围坐的人', fire: -3, world: 0, gravity: 0, time: 0 },
+    { text: '火炬高擎——照亮远方，让所有人看见', fire: 2, world: 2, gravity: 0, time: 0 },
+    { text: '烛火独守——足够自己，也恰好够一个人来借光', fire: -2, world: -2, gravity: 0, time: 0 }
+  ]},
+  { id: 2, title: '水', text: '你身体里的水是什么形态？', options: [
+    { text: '瀑布——倾泻，轰鸣，不可阻挡', fire: 2, world: 2, gravity: 0, time: 0 },
+    { text: '深湖——平静的表面下有一座城', fire: 0, world: 0, gravity: 3, time: 0 },
+    { text: '潮汐——被远方月亮牵引，周期性涨落', fire: 0, world: -2, gravity: 0, time: -2 },
+    { text: '溪流——绕过所有的石头，找到自己的路', fire: 0, world: 0, gravity: -3, time: 0 }
+  ]},
+  { id: 3, title: '重力', text: '如果你的灵魂有重量，它最像什么？', options: [
+    { text: '一羽鸿毛——风来就改变方向', fire: 0, world: 0, gravity: -3, time: 0 },
+    { text: '古树之根——看不见，但蔓延了十米', fire: 0, world: 0, gravity: 3, time: 0 },
+    { text: '陨铁——长途跋涉至此，不再离开', fire: 0, world: 0, gravity: 2, time: 2 },
+    { text: '青烟——从大地升起，消散于天空', fire: 0, world: 0, gravity: -2, time: -2 }
+  ]},
+  { id: 4, title: '时间', text: '站在一条河流边。你看的是——', options: [
+    { text: '源头——一切从哪里开始', fire: 0, world: 2, gravity: 0, time: 2 },
+    { text: '此刻的水花——阳光正好，水声好听', fire: 0, world: 0, gravity: 0, time: -3 },
+    { text: '入海口——辽阔的、不可知的远方', fire: 0, world: 0, gravity: 0, time: 3 },
+    { text: '河床——水流过，但石头记得每一道痕迹', fire: 0, world: 0, gravity: 2, time: 2 }
+  ]},
+  { id: 5, title: '声音', text: '你在沉默中开口。你的声音像什么？', options: [
+    { text: '号角——穿过山谷，让远方的人回头', fire: 2, world: 2, gravity: 0, time: 0 },
+    { text: '耳语——只有最近的人能听见', fire: -2, world: -2, gravity: 0, time: 0 },
+    { text: '回声——你说了一句，山谷替你说了一百遍', fire: 0, world: -2, gravity: 0, time: 2 },
+    { text: '歌谣——不是喊叫，但会被人传唱', fire: -2, world: 0, gravity: 0, time: 2 }
+  ]},
+  { id: 6, title: '边界', text: '面对一堵墙，你的第一反应是——', options: [
+    { text: '翻过去——墙的存在就是邀请', fire: 2, world: 2, gravity: 0, time: 0 },
+    { text: '抚摸它的纹理——想知道谁砌的，什么时候', fire: 0, world: 0, gravity: 2, time: 2 },
+    { text: '转身——墙不是唯一的路', fire: 0, world: -2, gravity: -2, time: 0 },
+    { text: '在墙下种花——让它不再是墙', fire: -2, world: 0, gravity: 2, time: 0 }
+  ]},
+  { id: 7, title: '夜', text: '你独自在夜晚醒来。房间里——', options: [
+    { text: '你在写信——有一件事必须在天亮前说完', fire: 2, world: 2, gravity: 0, time: 0 },
+    { text: '你在看窗外——星星的位置让你想起什么', fire: 0, world: -2, gravity: 0, time: 2 },
+    { text: '你在做梦——梦里有另一个完整的世界', fire: 0, world: 0, gravity: -2, time: -2 },
+    { text: '你在呼吸——不需要做什么，夜晚本身就是陪伴', fire: -2, world: 0, gravity: 2, time: 0 }
+  ]},
+  { id: 8, title: '种子', text: '你种下一粒种子。你想让它长成——', options: [
+    { text: '参天大树——让几百年后的人还可以在下面乘凉', fire: 0, world: 0, gravity: 2, time: 3 },
+    { text: '开花的藤蔓——爬满每一道墙，让整座城都看见', fire: 3, world: 2, gravity: 0, time: 0 },
+    { text: '药草——治愈某一种深藏的疼痛', fire: -2, world: -2, gravity: 0, time: 0 },
+    { text: '野花——不需要谁认识，开了就好', fire: 0, world: 0, gravity: -2, time: -3 }
+  ]},
+  { id: 9, title: '镜', text: '你看向一面镜子。你希望看到——', options: [
+    { text: '未来的自己', fire: 2, world: 0, gravity: 0, time: 2 },
+    { text: '所有你曾经是过的人', fire: 0, world: 0, gravity: 2, time: -2 },
+    { text: '一个你没有选择过的人生', fire: 0, world: 2, gravity: -2, time: 0 },
+    { text: '什么都没有——镜子是空的，答案在外面', fire: -2, world: -2, gravity: 0, time: 0 }
+  ]},
+  { id: 10, title: '星', text: '你在沙漠中看到一颗流星。你——', options: [
+    { text: '许愿——有些事需要交给更大的力量', fire: 0, world: -2, gravity: -2, time: 0 },
+    { text: '追踪它的轨迹——想知道它从哪里来，往哪里去', fire: 0, world: 0, gravity: 2, time: 2 },
+    { text: '叫醒旁边的人一起看——美需要被分享', fire: 2, world: 2, gravity: 0, time: 0 },
+    { text: '什么都不做——它已经够美了，不需要你做什么', fire: -2, world: 0, gravity: 0, time: -2 }
+  ]}
+];
+
+let currentQuestion = 0;
+let scores = { fire: 5, world: 5, gravity: 5, time: 5 };
+
+function startQuiz() {
+  document.getElementById('cover').classList.remove('active');
+  document.getElementById('quiz').classList.add('active');
+  currentQuestion = 0;
+  scores = { fire: 5, world: 5, gravity: 5, time: 5 };
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentQuestion];
+  document.getElementById('progressLabel').textContent = `第 ${currentQuestion + 1} 题 · 共 10 题`;
+  document.getElementById('progressFill').style.width = ((currentQuestion) / 10 * 100) + '%';
+  document.getElementById('questionTitle').textContent = '「' + q.title + '」';
+  document.getElementById('questionText').textContent = q.text;
+
+  const wrap = document.getElementById('optionsWrap');
+  wrap.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option';
+    div.innerHTML = `<span class="option-label">${labels[i]}</span><br>${opt.text}`;
+    div.addEventListener('click', () => selectOption(i));
+    wrap.appendChild(div);
+  });
+
+  const qWrap = document.getElementById('questionWrap');
+  qWrap.classList.add('show');
+}
+
+function selectOption(index) {
+  const q = QUESTIONS[currentQuestion];
+  const opt = q.options[index];
+  scores.fire += opt.fire;
+  scores.world += opt.world;
+  scores.gravity += opt.gravity;
+  scores.time += opt.time;
+
+  const options = document.querySelectorAll('.option');
+  options.forEach((o, i) => {
+    o.style.pointerEvents = 'none';
+    if (i !== index) o.classList.add('dimmed');
+  });
+  options[index].classList.add('selected');
+
+  setTimeout(() => {
+    const qWrap = document.getElementById('questionWrap');
+    qWrap.classList.remove('show');
+    setTimeout(() => {
+      currentQuestion++;
+      if (currentQuestion >= QUESTIONS.length) {
+        showResult();
+        return;
+      }
+      renderQuestion();
+    }, 400);
+  }, 600);
+}
+
+function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+function normalizeAndMatch() {
+  const userFire = clamp(scores.fire, 0, 10);
+  const userWorld = clamp(scores.world, 0, 10);
+  const userGravity = clamp(scores.gravity, 0, 10);
+  const userTime = clamp(scores.time, 0, 10);
+
+  let bestChar = null;
+  let bestDist = Infinity;
+  for (const c of CHARACTERS) {
+    const d = Math.sqrt(
+      Math.pow(userFire - c.fire, 2) +
+      Math.pow(userWorld - c.world, 2) +
+      Math.pow(userGravity - c.gravity, 2) +
+      Math.pow(userTime - c.time, 2)
+    );
+    if (d < bestDist) { bestDist = d; bestChar = c; }
+  }
+  return { fire: userFire, world: userWorld, gravity: userGravity, time: userTime, character: bestChar, distance: bestDist };
+}
+
+function getClosestDimensions(user, character) {
+  const dims = [
+    { key: 'fire', label: '体内火焰', diff: Math.abs(user.fire - character.fire) },
+    { key: 'world', label: '与世界的关系', diff: Math.abs(user.world - character.world) },
+    { key: 'gravity', label: '灵魂重力', diff: Math.abs(user.gravity - character.gravity) },
+    { key: 'time', label: '时间体位', diff: Math.abs(user.time - character.time) }
+  ];
+  dims.sort((a, b) => a.diff - b.diff);
+  return dims.slice(0, 2);
+}
+
+function showResult() {
+  document.getElementById('quiz').classList.remove('active');
+  const resultSection = document.getElementById('result');
+  resultSection.classList.add('active');
+
+  const result = normalizeAndMatch();
+  const c = result.character;
+  const closestDims = getClosestDimensions(result, c);
+
+  document.getElementById('resultName').textContent = c.name;
+  document.getElementById('resultEra').textContent = c.era;
+  document.getElementById('resultTagline').textContent = c.tagline;
+  document.getElementById('resultQuote').textContent = '"' + c.quote + '"';
+  document.getElementById('resultStory').textContent = c.story;
+  document.getElementById('resultSimilarity').innerHTML =
+    '<strong>灵魂共鸣</strong><br><br>' +
+    '你们在 <strong>' + closestDims[0].label + '</strong> 上最为相似——' + c.similarity;
+
+  setTimeout(() => drawRadar(result), 100);
+}
+
+function drawRadar(result) {
+  const canvas = document.getElementById('radarCanvas');
+  const ctx = canvas.getContext('2d');
+  const size = 240;
+  canvas.width = size * 2;
+  canvas.height = size * 2;
+  const cx = size, cy = size, r = size * 0.7;
+
+  const dims = [
+    { key: 'fire', label: '火焰', value: result.fire },
+    { key: 'world', label: '世界', value: result.world },
+    { key: 'gravity', label: '重力', value: result.gravity },
+    { key: 'time', label: '时间', value: result.time }
+  ];
+
+  // Background grid
+  for (let level = 2; level <= 10; level += 2) {
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      const angle = -Math.PI / 2 + (Math.PI * 2 * i) / 4;
+      const lr = (level / 10) * r;
+      const x = cx + lr * Math.cos(angle);
+      const y = cy + lr * Math.sin(angle);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(42,42,53,0.6)';
+    ctx.stroke();
+  }
+
+  // Axes
+  for (let i = 0; i < 4; i++) {
+    const angle = -Math.PI / 2 + (Math.PI * 2 * i) / 4;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + r * Math.cos(angle), cy + r * Math.sin(angle));
+    ctx.strokeStyle = 'rgba(42,42,53,0.4)';
+    ctx.stroke();
+  }
+
+  // Data polygon
+  ctx.beginPath();
+  for (let i = 0; i < 4; i++) {
+    const angle = -Math.PI / 2 + (Math.PI * 2 * i) / 4;
+    const vr = (dims[i].value / 10) * r;
+    const x = cx + vr * Math.cos(angle);
+    const y = cy + vr * Math.sin(angle);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(232,213,183,0.06)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(232,213,183,0.5)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Data points
+  for (let i = 0; i < 4; i++) {
+    const angle = -Math.PI / 2 + (Math.PI * 2 * i) / 4;
+    const vr = (dims[i].value / 10) * r;
+    const x = cx + vr * Math.cos(angle);
+    const y = cy + vr * Math.sin(angle);
+    ctx.beginPath();
+    ctx.arc(x, y, 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#e8d5b7';
+    ctx.fill();
+  }
+
+  // Labels
+  ctx.fillStyle = '#a09080';
+  ctx.font = '12px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  for (let i = 0; i < 4; i++) {
+    const angle = -Math.PI / 2 + (Math.PI * 2 * i) / 4;
+    const lx = cx + (r + 28) * Math.cos(angle);
+    const ly = cy + (r + 28) * Math.sin(angle) + 4;
+    ctx.fillText(dims[i].label, lx, ly);
+  }
+}
+
+function restartQuiz() {
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('quiz').classList.remove('active');
+  document.getElementById('cover').classList.add('active');
+  currentQuestion = 0;
+  scores = { fire: 5, world: 5, gravity: 5, time: 5 };
+  document.getElementById('progressFill').style.width = '0%';
+}
+
+function shareResult() {
+  const c = normalizeAndMatch().character;
+  const text = `我的历史灵魂是 ${c.name}——${c.tagline}。来测测你是谁：${window.location.href}`;
+  navigator.clipboard.writeText(text).then(() => {
+    alert('链接已复制！分享给你的朋友吧 ✦');
+  }).catch(() => {
+    prompt('复制这段文字分享：', text);
+  });
+}
+
+document.addEventListener('keydown', (e) => {
+  const quizActive = document.getElementById('quiz').classList.contains('active');
+  if (!quizActive) return;
+  const keys = ['1', '2', '3', '4', 'a', 'b', 'c', 'd', 'A', 'B', 'C', 'D'];
+  const idx = keys.indexOf(e.key);
+  if (idx === -1) return;
+  const optionIndex = idx % 4;
+  const options = document.querySelectorAll('.option');
+  if (options.length > 0 && options[0].style.pointerEvents !== 'none') {
+    selectOption(optionIndex);
+  }
+});
+</script>
 </body>
 </html>
